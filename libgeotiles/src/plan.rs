@@ -140,16 +140,20 @@ pub fn plan_zoom(grid: &dyn TileGrid, info: &RasterInfo, z: u8) -> Vec<TileJob> 
     jobs
 }
 
-/// Round a fractional canvas span to whole pixels, keeping at least one pixel.
+/// Round a fractional canvas span to whole pixels. A span that rounds to nothing (a
+/// raster thinner than one tile pixel) keeps the pixel holding its midpoint, which is
+/// the one pixel guaranteed to overlap the raster.
 fn snap(lo: f64, hi: f64, size: u32) -> (u32, u32) {
     let size_f = size as f64;
-    let lo = lo.round().clamp(0.0, size_f) as u32;
-    let hi = hi.round().clamp(0.0, size_f) as u32;
-    match hi.cmp(&lo) {
-        std::cmp::Ordering::Greater => (lo, hi),
-        _ if lo < size => (lo, lo + 1),
-        _ => (size - 1, size),
+    let (r0, r1) = (
+        lo.round().clamp(0.0, size_f) as u32,
+        hi.round().clamp(0.0, size_f) as u32,
+    );
+    if r1 > r0 {
+        return (r0, r1);
     }
+    let px = ((lo + hi) / 2.0).floor().clamp(0.0, size_f - 1.0) as u32;
+    (px, px + 1)
 }
 
 /// Tiles sharing one read of raster rows `[row_start, row_end)`.

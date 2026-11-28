@@ -98,6 +98,29 @@ fn sliver_overlap_keeps_one_pixel() {
     assert_eq!(snap(10.2, 10.3, 256), (10, 11));
     assert_eq!(snap(255.8, 256.0, 256), (255, 256));
     assert_eq!(snap(-3.0, 300.0, 256), (0, 256));
+    // Both edges round up to 11, but the span lives in pixel 10.
+    assert_eq!(snap(10.7, 10.9, 256), (10, 11));
+}
+
+/// A raster far smaller than one z0 pixel still gets its z0 tile (regression: rounding
+/// moved the pixel off the raster and the tile was dropped).
+#[test]
+fn sub_pixel_raster_keeps_low_zoom_tiles() {
+    let info = RasterInfo {
+        width: 4473,
+        height: 3511,
+        bands: 3,
+        transform: GeoTransform::new(139.75, 35.688, 0.000_021_457_672, -0.000_021_457_672)
+            .unwrap(),
+        epsg: Some(4326),
+    };
+    for z in 0..=2 {
+        let jobs = plan_zoom(&Geographic::DEFAULT, &info, z);
+        assert_eq!(jobs.len(), 1, "z{z}: {jobs:?}");
+        let j = jobs[0];
+        assert_eq!((j.dst.width, j.dst.height), (1, 1), "z{z}");
+        assert!(j.src.width > 0.0 && j.src.height > 0.0, "z{z}: {:?}", j.src);
+    }
 }
 
 #[test]
