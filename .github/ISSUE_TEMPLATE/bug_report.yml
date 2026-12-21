@@ -1,0 +1,44 @@
+name: Bug report
+description: Report unexpected behavior or a crash
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal commands, inputs, or code that trigger the issue.
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release version, crate version, or commit SHA.
+      placeholder: e.g. 0.1.0 or abc1234
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, Rust toolchain (`rustc --version`), and terminal if relevant.
+      placeholder: e.g. Linux x86_64, rustc 1.85.0
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Logs or additional context
+      description: Error output, backtraces (`RUST_BACKTRACE=1`), screenshots, or anything else helpful.
