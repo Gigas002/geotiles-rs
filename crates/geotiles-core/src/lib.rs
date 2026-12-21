@@ -50,7 +50,7 @@ pub use encode::options::{
     WebPOptions,
 };
 pub use encode::{Format, encode_tile};
-pub use error::Error;
+pub use error::{Error, Result};
 pub use geo::{Bounds, Crs, GeoTransform};
 #[cfg(feature = "geotiff")]
 pub use raster::geotiff::GeoTiff;
@@ -61,5 +61,3 @@ pub use resample::gpu::GpuResampler;
 pub use resample::{Resampler, TilePixels};
 pub use sink::{DirSink, TileSink};
 pub use tiler::{Stats, TilerOptions, generate};
-
-pub type Result<T> = std::result::Result<T, Error>;
