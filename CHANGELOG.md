@@ -4,6 +4,17 @@
 
 ### Changed
 
+- **Breaking**: the library crate is `geotiles-core` (Rust path `geotiles_core`), renamed
+  from `libgeotiles`; both crates live in `crates/`.
+- The project follows the rust template: its agent docs, `scripts/gates.sh` and the other
+  scripts, its CI workflows (`lint` replaces `fmt-clippy`; `deny` checks advisories, bans
+  and sources too), the crate rules in `crates/README.md`, a README per crate, and the
+  workspace lints (`missing_docs`, `unsafe_code = "forbid"`).
+- Every public item of `geotiles-core` is documented; `geotiles_core::Result` lives in
+  `error` (still re-exported at the root).
+- Releases no longer publish to crates.io (the job is commented out); a tag makes the
+  GitHub release only.
+- wgpu 31 and jxl-encoder 0.4.
 - The tiling pipeline lives in `libgeotiles` (`generate`) behind `RasterSource`, `TileGrid`,
   `Resampler` and `TileSink` traits; the CLI is a thin wrapper.
 - Source windows are fractional: tiles are placed with sub-pixel accuracy at every zoom
