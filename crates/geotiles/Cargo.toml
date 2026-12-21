@@ -19,7 +19,7 @@ jxl = ["geotiles-core/jxl"]
 gpu = ["geotiles-core/gpu"]
 
 [dependencies]
-geotiles-core = { path = "../geotiles-core", default-features = false, features = ["geotiff"] }
+geotiles-core = { workspace = true, features = ["geotiff"] }
 clap = { version = "4", features = ["derive"] }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 serde = { version = "1", features = ["derive"] }
@@ -30,3 +30,6 @@ tracing = { workspace = true }
 [[bin]]
 name = "geotiles"
 path = "src/main.rs"
+
+[lints]
+workspace = true
