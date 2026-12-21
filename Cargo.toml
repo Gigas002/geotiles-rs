@@ -1,5 +1,5 @@
 [workspace]
-members = ["libgeotiles", "geotiles"]
+members = ["crates/libgeotiles", "crates/geotiles"]
 resolver = "3"
 
 [workspace.package]
