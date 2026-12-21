@@ -16,15 +16,21 @@ use options::*;
 /// in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Format {
+    /// PNG (feature `png`).
     #[default]
     Png,
+    /// JPEG (feature `jpeg`).
     Jpeg,
+    /// WebP, lossless (feature `webp`).
     WebP,
+    /// AVIF (feature `avif`).
     Avif,
+    /// JPEG XL (feature `jxl`).
     Jxl,
 }
 
 impl Format {
+    /// File extension of the format's tiles, without the dot (`jpg` for JPEG).
     pub fn extension(self) -> &'static str {
         match self {
             Self::Png => "png",
@@ -46,6 +52,7 @@ impl Format {
         }
     }
 
+    /// MIME type of the format's tiles.
     pub fn mime_type(self) -> &'static str {
         match self {
             Self::Png => "image/png",

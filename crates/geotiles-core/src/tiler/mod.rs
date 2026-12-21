@@ -20,8 +20,11 @@ use crate::sink::TileSink;
 /// What to produce.
 #[derive(Debug, Clone)]
 pub struct TilerOptions {
+    /// Zoom levels to cut, inclusive.
     pub zooms: RangeInclusive<u8>,
+    /// Format of the tiles.
     pub format: Format,
+    /// Encoder settings for each format.
     pub encode: EncodeOptions,
     /// Output bands (1–4); `None` keeps the source's.
     pub bands: Option<usize>,
@@ -45,6 +48,7 @@ impl Default for TilerOptions {
 /// Summary of a run.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Stats {
+    /// Tiles written.
     pub tiles: usize,
 }
 

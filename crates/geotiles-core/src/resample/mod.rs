@@ -11,6 +11,7 @@ use crate::raster::RowBlock;
 /// Interleaved tile pixels.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TilePixels {
+    /// `tile_size × tile_size × bands` bytes, row-major, interleaved.
     pub data: Vec<u8>,
     /// 1 = L, 2 = LA, 3 = RGB, 4 = RGBA.
     pub bands: usize,

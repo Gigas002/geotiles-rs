@@ -16,14 +16,17 @@ use crate::geo::{Bounds, Crs};
 /// at call sites. Use [`Geographic::DEFAULT`] for the standard 256-pixel grid.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Geographic {
+    /// Tile width and height in pixels.
     pub tile_size: u32,
 }
 
 impl Geographic {
+    /// The standard grid: 256-pixel tiles.
     pub const DEFAULT: Self = Self {
         tile_size: DEFAULT_TILE_SIZE,
     };
 
+    /// A grid of `tile_size`-pixel tiles.
     pub fn new(tile_size: u32) -> Self {
         Self { tile_size }
     }

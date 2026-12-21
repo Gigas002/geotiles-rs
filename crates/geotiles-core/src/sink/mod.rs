@@ -8,6 +8,7 @@ use crate::encode::Format;
 
 /// Destination for encoded tiles. Called concurrently from worker threads.
 pub trait TileSink: Sync {
+    /// Stores `tile`'s encoded `data`, in `format`.
     fn write_tile(&self, tile: Tile, format: Format, data: &[u8]) -> Result<()>;
 }
 
@@ -20,6 +21,7 @@ pub struct DirSink {
 }
 
 impl DirSink {
+    /// A sink writing under `root`; `tms` numbers rows from the south.
     pub fn new(root: impl Into<PathBuf>, tms: bool) -> Self {
         Self {
             root: root.into(),
@@ -27,6 +29,7 @@ impl DirSink {
         }
     }
 
+    /// The directory tiles are written under.
     pub fn root(&self) -> &Path {
         &self.root
     }

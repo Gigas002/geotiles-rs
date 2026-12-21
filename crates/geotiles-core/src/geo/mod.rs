@@ -8,9 +8,13 @@ use crate::error::Error;
 /// EPSG:3857.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Bounds {
+    /// West edge.
     pub min_x: f64,
+    /// South edge.
     pub min_y: f64,
+    /// East edge.
     pub max_x: f64,
+    /// North edge.
     pub max_y: f64,
 }
 
@@ -27,10 +31,12 @@ impl Bounds {
         (b.min_x < b.max_x && b.min_y < b.max_y).then_some(b)
     }
 
+    /// East-west extent.
     pub fn width(&self) -> f64 {
         self.max_x - self.min_x
     }
 
+    /// North-south extent.
     pub fn height(&self) -> f64 {
         self.max_y - self.min_y
     }
@@ -83,6 +89,7 @@ impl GeoTransform {
         Self::new(gt[0], gt[3], gt[1], gt[5])
     }
 
+    /// Model coordinates of pixel corner `(0, 0)`, the raster's top-left.
     pub fn origin(&self) -> (f64, f64) {
         (self.origin_x, self.origin_y)
     }
@@ -121,6 +128,7 @@ pub enum Crs {
 }
 
 impl Crs {
+    /// The CRS's EPSG code: 4326 or 3857.
     pub fn epsg(self) -> u32 {
         match self {
             Self::Wgs84 => 4326,

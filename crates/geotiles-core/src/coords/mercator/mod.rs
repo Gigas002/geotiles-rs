@@ -46,14 +46,17 @@ pub fn from_merc(mx: f64, my: f64) -> (f64, f64) {
 /// the standard 256-pixel grid.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WebMercator {
+    /// Tile width and height in pixels.
     pub tile_size: u32,
 }
 
 impl WebMercator {
+    /// The standard grid: 256-pixel tiles.
     pub const DEFAULT: Self = Self {
         tile_size: DEFAULT_TILE_SIZE,
     };
 
+    /// A grid of `tile_size`-pixel tiles.
     pub fn new(tile_size: u32) -> Self {
         Self { tile_size }
     }

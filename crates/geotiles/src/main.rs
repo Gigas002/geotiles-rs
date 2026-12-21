@@ -1,3 +1,6 @@
+//! The `geotiles` command: cuts a GeoTIFF into a directory of web-map tiles with
+//! `geotiles-core`, after resolving the command line and the config file into settings.
+
 mod cli;
 mod config;
 mod logger;
