@@ -25,18 +25,10 @@ jobs:
 
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    container: archlinux:latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-
-      - name: Install system dependencies
-        run: |
-          pacman -Syu --noconfirm \
-            pkgconf \
-            base-devel \
-            curl
 
       - uses: dtolnay/rust-toolchain@stable
 

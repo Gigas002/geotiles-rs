@@ -68,3 +68,15 @@ build/
 
 # GeoTIFF test fixture cache (see §6 in migration plan)
 target/geotiles-test-data/
+
+# Editors files
+.vscode/
+.idea/
+.cursor/
+.zed/
+.zeditor/
+
+# Coverage and profiling output
+*.profraw
+*.profdata
+lcov*.info

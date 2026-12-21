@@ -1,8 +1,5 @@
 name: Deploy
 
-# Fires automatically on every v* tag push.
-# Can also be triggered manually via Actions → "Run workflow" for a smoke build
-# (the GitHub Release and crates.io steps are skipped on manual runs).
 on:
   push:
     tags:
@@ -10,76 +7,92 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # required to create GitHub Releases
+  contents: write
 
 env:
   CARGO_TERM_COLOR: always
+  # Crates to build, and to publish in dependency order.
+  BINARY_CRATES: '["geotiles"]'
+  PUBLISH_CRATES: '["geotiles-core", "geotiles"]'
 
 jobs:
-  # ── Build geotiles binary and publish a GitHub Release ─────────────────────
-  github-release:
-    name: GitHub Release
+  configure:
     runs-on: ubuntu-latest
-    container: archlinux:latest
+    outputs:
+      binary: ${{ env.BINARY_CRATES }}
+      publish: ${{ env.PUBLISH_CRATES }}
+    steps:
+      - run: "true"
 
+  build-binary:
+    needs: configure
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.configure.outputs.binary) }}
+
+    name: build (${{ matrix.package }})
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
-      - name: Install system dependencies
-        run: |
-          pacman -Syu --noconfirm \
-            curl \
-            pkgconf \
-            base-devel
 
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Build cache
         uses: Swatinem/rust-cache@v2
+        with:
+          key: deploy-${{ matrix.package }}
 
       - name: Build release binary
-        run: cargo build -p geotiles --release
+        run: cargo build -p ${{ matrix.package }} --release
 
-      - name: Strip binary
-        run: strip target/release/geotiles
-
-      - name: Package archive
+      - name: Strip and package
         run: |
+          strip "target/release/${{ matrix.package }}"
           VERSION="${GITHUB_REF_NAME:-dev}"
-          ARCHIVE="geotiles-${VERSION}-x86_64-linux.tar.gz"
-          tar -czf "$ARCHIVE" -C target/release geotiles
-          echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
+          tar -czf "${{ matrix.package }}-${VERSION}-x86_64-linux.tar.gz" -C target/release ${{ matrix.package }}
 
-      # Only runs on real tag pushes; skipped for workflow_dispatch.
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.package }}
+          path: ${{ matrix.package }}-*.tar.gz
+
+  github-release:
+    name: GitHub Release
+    runs-on: ubuntu-latest
+    needs: build-binary
+    if: github.event_name == 'push'
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+
       - name: Create GitHub Release
-        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v3
         with:
-          files: ${{ env.ARCHIVE }}
+          files: "*.tar.gz"
           generate_release_notes: true
 
-  # ── Publish geotiles-core to crates.io ───────────────────────────────────────
-  # Requires the CARGO_REGISTRY_TOKEN secret.
-  publish-crates-io:
-    name: Publish geotiles-core to crates.io
-    runs-on: ubuntu-latest
-    container: archlinux:latest
-    needs: github-release
-    if: github.event_name == 'push'
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install system dependencies
-        run: |
-          pacman -Syu --noconfirm \
-            curl \
-            pkgconf \
-            base-devel
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - name: Publish geotiles-core
-        run: cargo publish -p geotiles-core
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+  # crates.io publishing is off for now (2026-12-22): a tag makes the GitHub release only.
+  # Uncomment this job to publish again.
+  # publish-crates-io:
+  #   needs: [configure, github-release]
+  #   strategy:
+  #     max-parallel: 1
+  #     matrix:
+  #       package: ${{ fromJSON(needs.configure.outputs.publish) }}
+  #
+  #   name: publish (${{ matrix.package }})
+  #   runs-on: ubuntu-latest
+  #   if: github.event_name == 'push'
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #
+  #     - uses: dtolnay/rust-toolchain@stable
+  #
+  #     - name: Publish crate
+  #       run: cargo publish -p ${{ matrix.package }}
+  #       env:
+  #         CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

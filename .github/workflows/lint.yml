@@ -1,4 +1,4 @@
-name: fmt and clippy
+name: fmt, crates and clippy
 
 on:
   push:
@@ -21,28 +21,32 @@ jobs:
       - name: Check formatting
         run: cargo fmt --all -- --check
 
+  crates:
+    # The crate rules of crates/README.md (scripts/check_crates.py).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check the crate rules
+        run: python3 scripts/check_crates.py
+
   clippy:
     strategy:
       fail-fast: false
       matrix:
         features:
+          - ""
           - --all-features
           - --no-default-features
 
     runs-on: ubuntu-latest
-    container: archlinux:latest
 
     steps:
       - uses: actions/checkout@v7
-      - name: Install system dependencies
-        run: |
-          pacman -Syu --noconfirm \
-            curl \
-            pkgconf \
-            base-devel
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+
       - name: Build cache
         uses: Swatinem/rust-cache@v2
         with:
