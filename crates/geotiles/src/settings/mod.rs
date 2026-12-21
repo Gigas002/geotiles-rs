@@ -11,7 +11,7 @@
 
 use std::path::PathBuf;
 
-use libgeotiles::{
+use geotiles_core::{
     AvifOptions, Crs, EncodeOptions, Format, JpegOptions, JxlOptions, PngCompression, PngFilter,
     PngOptions, WebPOptions,
 };

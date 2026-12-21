@@ -180,7 +180,7 @@ impl Default for JxlOptions {
 ///
 /// Construct with `Default::default()` and override only what you need:
 /// ```rust
-/// use libgeotiles::{EncodeOptions, JpegOptions};
+/// use geotiles_core::{EncodeOptions, JpegOptions};
 /// let opts = EncodeOptions { jpeg: JpegOptions { quality: 90 }, ..Default::default() };
 /// ```
 /// Unset options fall back to their `Default` implementation.

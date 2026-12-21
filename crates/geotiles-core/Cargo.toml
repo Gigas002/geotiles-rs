@@ -1,5 +1,5 @@
 [package]
-name = "libgeotiles"
+name = "geotiles-core"
 version.workspace = true
 edition.workspace = true
 description.workspace = true

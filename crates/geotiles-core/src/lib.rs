@@ -7,8 +7,8 @@
 //!
 //! ```no_run
 //! # #[cfg(feature = "geotiff")]
-//! # fn main() -> libgeotiles::Result<()> {
-//! use libgeotiles::{CpuResampler, DirSink, GeoTiff, Geographic, TilerOptions, generate};
+//! # fn main() -> geotiles_core::Result<()> {
+//! use geotiles_core::{CpuResampler, DirSink, GeoTiff, Geographic, TilerOptions, generate};
 //!
 //! let mut source = GeoTiff::open("input.tif".as_ref())?;
 //! let opts = TilerOptions { zooms: 0..=8, ..Default::default() };

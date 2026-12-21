@@ -58,10 +58,10 @@ jobs:
           files: ${{ env.ARCHIVE }}
           generate_release_notes: true
 
-  # ── Publish libgeotiles to crates.io ───────────────────────────────────────
+  # ── Publish geotiles-core to crates.io ───────────────────────────────────────
   # Requires the CARGO_REGISTRY_TOKEN secret.
   publish-crates-io:
-    name: Publish libgeotiles to crates.io
+    name: Publish geotiles-core to crates.io
     runs-on: ubuntu-latest
     container: archlinux:latest
     needs: github-release
@@ -79,7 +79,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - name: Publish libgeotiles
-        run: cargo publish -p libgeotiles
+      - name: Publish geotiles-core
+        run: cargo publish -p geotiles-core
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

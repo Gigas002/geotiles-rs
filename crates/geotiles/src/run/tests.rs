@@ -1,4 +1,4 @@
-use libgeotiles::Crs;
+use geotiles_core::Crs;
 
 use super::resolve_crs;
 

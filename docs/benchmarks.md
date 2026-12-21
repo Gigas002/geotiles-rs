@@ -3,7 +3,7 @@
 Date: 2026-11-28
 
 "old" is `geotiles` before the refactor (GDAL-free reader already in place, pipeline in the
-CLI); "new" is the refactored version (pipeline in `libgeotiles` behind
+CLI); "new" is the refactored version (pipeline in `geotiles-core` behind
 `RasterSource`/`TileGrid`/`Resampler`/`TileSink`, fractional-crop Lanczos3 on CPU,
 box-filter supersampling on GPU, interleaved row batches).
 

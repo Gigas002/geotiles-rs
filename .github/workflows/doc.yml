@@ -26,6 +26,6 @@ jobs:
       - name: Build cache
         uses: Swatinem/rust-cache@v2
       - name: Doc
-        run: cargo doc -p libgeotiles --no-deps --all-features
+        run: cargo doc -p geotiles-core --no-deps --all-features
         env:
           RUSTDOCFLAGS: -D warnings

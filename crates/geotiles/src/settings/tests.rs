@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use libgeotiles::{Crs, Format};
+use geotiles_core::{Crs, Format};
 
 use super::*;
 
@@ -106,5 +106,5 @@ fn unknown_png_options_are_errors() {
     config.png.filter = Some(String::from("paeth"));
     config.png.compression = Some(String::from("best"));
     let s = Settings::resolve(&minimal_cli(), &config).unwrap();
-    assert_eq!(s.encode_opts.png.filter, libgeotiles::PngFilter::Paeth);
+    assert_eq!(s.encode_opts.png.filter, geotiles_core::PngFilter::Paeth);
 }

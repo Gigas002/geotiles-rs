@@ -658,11 +658,28 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
- "libgeotiles",
+ "geotiles-core",
  "serde",
  "toml",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "geotiles-core"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+ "fast_image_resize",
+ "image",
+ "jxl-encoder",
+ "pollster",
+ "rayon",
+ "thiserror",
+ "tiff",
+ "tracing",
+ "tracing-subscriber",
+ "wgpu",
 ]
 
 [[package]]
@@ -973,23 +990,6 @@ checksum = "a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2"
 dependencies = [
  "arbitrary",
  "cc",
-]
-
-[[package]]
-name = "libgeotiles"
-version = "0.1.0"
-dependencies = [
- "criterion",
- "fast_image_resize",
- "image",
- "jxl-encoder",
- "pollster",
- "rayon",
- "thiserror",
- "tiff",
- "tracing",
- "tracing-subscriber",
- "wgpu",
 ]
 
 [[package]]

@@ -1,13 +1,13 @@
 //! Benchmarks for the per-tile resample step in isolation (no I/O, no encoding).
 //!
-//!   cargo bench -p libgeotiles --bench pipeline
-//!   cargo bench -p libgeotiles --bench pipeline --features gpu   # adds GPU rows
+//!   cargo bench -p geotiles-core --bench pipeline
+//!   cargo bench -p geotiles-core --bench pipeline --features gpu   # adds GPU rows
 //!
 //! Criterion writes HTML reports to `target/criterion/`.
 
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
-use libgeotiles::plan::{DstRect, SrcRect, TileJob};
-use libgeotiles::{CpuResampler, Resampler, RowBlock, Tile};
+use geotiles_core::plan::{DstRect, SrcRect, TileJob};
+use geotiles_core::{CpuResampler, Resampler, RowBlock, Tile};
 use std::hint::black_box;
 
 const TILE: u32 = 256;
@@ -60,7 +60,7 @@ fn bench_with(c: &mut Criterion, group: &str, r: &dyn Resampler) {
 fn all_benchmarks(c: &mut Criterion) {
     bench_with(c, "tile_resample_cpu", &CpuResampler);
     #[cfg(feature = "gpu")]
-    match libgeotiles::GpuResampler::new() {
+    match geotiles_core::GpuResampler::new() {
         Ok(gpu) => bench_with(c, "tile_resample_gpu", &gpu),
         Err(e) => eprintln!("GPU benchmark skipped: {e}"),
     }

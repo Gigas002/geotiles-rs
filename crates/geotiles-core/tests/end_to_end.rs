@@ -4,12 +4,12 @@
 
 use std::path::PathBuf;
 
-use libgeotiles::{CpuResampler, DirSink, GeoTiff, Geographic, TilerOptions, generate};
+use geotiles_core::{CpuResampler, DirSink, GeoTiff, Geographic, TilerOptions, generate};
 use tiff::encoder::{TiffEncoder, colortype};
 use tiff::tags::Tag;
 
 fn scratch(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("libgeotiles-e2e-{}-{name}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("geotiles-core-e2e-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -82,6 +82,6 @@ fn geotiff_to_png_tiles() {
 }
 
 fn source_epsg(source: &GeoTiff) -> Option<u32> {
-    use libgeotiles::RasterSource;
+    use geotiles_core::RasterSource;
     source.info().epsg
 }

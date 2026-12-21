@@ -5,7 +5,7 @@
 
 use std::path::Path;
 
-use libgeotiles::{Bounds, Crs};
+use geotiles_core::{Bounds, Crs};
 
 use crate::settings::Settings;
 
@@ -72,7 +72,7 @@ pub(crate) fn units_per_pixel(crs: Crs, z: u8, tile_size: u32) -> f64 {
         // 180° / (tile_size × 2^z) for the geodetic profile (2× wider grid).
         Crs::Wgs84 => 180.0_f64,
         // 2 × half-circumference for Web Mercator.
-        Crs::WebMercator => libgeotiles::coords::mercator::ORIGIN_SHIFT * 2.0,
+        Crs::WebMercator => geotiles_core::coords::mercator::ORIGIN_SHIFT * 2.0,
     };
     full_extent / (tile_size as f64 * (1u64 << z) as f64)
 }
