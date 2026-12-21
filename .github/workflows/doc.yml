@@ -13,19 +13,13 @@ permissions:
 jobs:
   doc:
     runs-on: ubuntu-latest
-    container: archlinux:latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install system dependencies
-        run: |
-          pacman -Syu --noconfirm \
-            curl \
-            pkgconf \
-            base-devel
       - uses: dtolnay/rust-toolchain@stable
+
       - name: Build cache
         uses: Swatinem/rust-cache@v2
       - name: Doc
-        run: cargo doc -p geotiles-core --no-deps --all-features
+        run: cargo doc --workspace --no-deps --all-features
         env:
           RUSTDOCFLAGS: -D warnings
