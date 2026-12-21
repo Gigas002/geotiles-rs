@@ -121,7 +121,7 @@ fn cpu_upscale_honours_sub_pixel_offset() {
 #[cfg(feature = "gpu")]
 mod gpu {
     //! Need a GPU adapter (or a software one such as lavapipe):
-    //! `cargo test -p libgeotiles --features gpu -- --ignored resample::`
+    //! `cargo test -p geotiles-core --features gpu -- --ignored resample::`
     use super::*;
     use crate::resample::gpu::GpuResampler;
 

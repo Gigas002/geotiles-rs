@@ -7,19 +7,19 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 
-# Each feature mirrors the same-named feature in libgeotiles so the binary
+# Each feature mirrors the same-named feature in geotiles-core so the binary
 # can be built with the same --features flags as the library.
 [features]
 default = ["png"]
-png = ["libgeotiles/png"]
-jpeg = ["libgeotiles/jpeg"]
-webp = ["libgeotiles/webp"]
-avif = ["libgeotiles/avif"]
-jxl = ["libgeotiles/jxl"]
-gpu = ["libgeotiles/gpu"]
+png = ["geotiles-core/png"]
+jpeg = ["geotiles-core/jpeg"]
+webp = ["geotiles-core/webp"]
+avif = ["geotiles-core/avif"]
+jxl = ["geotiles-core/jxl"]
+gpu = ["geotiles-core/gpu"]
 
 [dependencies]
-libgeotiles = { path = "../libgeotiles", default-features = false, features = ["geotiff"] }
+geotiles-core = { path = "../geotiles-core", default-features = false, features = ["geotiff"] }
 clap = { version = "4", features = ["derive"] }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 serde = { version = "1", features = ["derive"] }

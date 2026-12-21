@@ -1,6 +1,6 @@
-//! Wires CLI settings to `libgeotiles`: GeoTIFF in, tile directory out.
+//! Wires CLI settings to `geotiles-core`: GeoTIFF in, tile directory out.
 
-use libgeotiles::{
+use geotiles_core::{
     CpuResampler, Crs, DirSink, GeoTiff, Geographic, RasterSource, Resampler, TileGrid,
     TilerOptions, WebMercator, generate,
 };
@@ -9,7 +9,7 @@ use tracing::{info, info_span};
 use crate::settings::{Backend, Settings};
 
 /// Run the tiler for `settings`. The input is used exactly as it is on disk; see
-/// [`libgeotiles`] for what it must look like.
+/// [`geotiles_core`] for what it must look like.
 pub fn run(settings: &Settings) -> anyhow::Result<()> {
     let _span = info_span!("run", input = %settings.input.display()).entered();
 
@@ -79,7 +79,7 @@ fn resampler(backend: Backend) -> anyhow::Result<Box<dyn Resampler>> {
         #[cfg(feature = "gpu")]
         Backend::Gpu => {
             info!("initialising GPU backend");
-            Ok(Box::new(libgeotiles::GpuResampler::new()?))
+            Ok(Box::new(geotiles_core::GpuResampler::new()?))
         }
     }
 }

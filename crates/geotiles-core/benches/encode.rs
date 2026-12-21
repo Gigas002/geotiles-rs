@@ -6,16 +6,16 @@
 //! path is first stabilised — see §6.6 of the migration plan.
 //!
 //! Run with default features (PNG):
-//!   cargo bench -p libgeotiles --bench encode
+//!   cargo bench -p geotiles-core --bench encode
 //!
 //! Run with all format features:
-//!   cargo bench -p libgeotiles --bench encode --features png,jpeg,webp,avif,jxl
+//!   cargo bench -p geotiles-core --bench encode --features png,jpeg,webp,avif,jxl
 
 use criterion::{BatchSize, BenchmarkId, Criterion, criterion_group, criterion_main};
-use libgeotiles::Format;
+use geotiles_core::Format;
 #[cfg(feature = "jxl")]
-use libgeotiles::JxlOptions;
-use libgeotiles::{
+use geotiles_core::JxlOptions;
+use geotiles_core::{
     AvifOptions, EncodeOptions, JpegOptions, PngCompression, PngOptions, encode_tile,
 };
 use std::hint::black_box;
