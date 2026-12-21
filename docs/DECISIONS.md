@@ -249,3 +249,14 @@ rename of the library crate.
 GitHub release only. **Why**: the user took their crates off crates.io until they decide
 how to publish. **Alternatives**: keeping the job (it would fail without a crates.io
 token, or publish what the user withdrew).
+
+## 2026-12-22 Requirements name the major only
+
+**Decision** (the user): dependency requirements in the `Cargo.toml` files name the major
+only: `"1.2.3"` and `"1.2"` become `"1"`; before 1.0 the minor (`"0.32"`); `0.0.z`
+requirements and those with an operator (`=`, `~`, ranges) are unchanged. **Why**: the
+user's choice: an update within a major changes only `Cargo.lock`, which keeps the exact
+versions; the manifests change for a new major. **Alternatives**: full `x.y.z`
+requirements (every update edits the manifests). **Cost**: the manifests no longer state
+the lowest version the code works with; a minimal-versions resolution could pick a release
+without an API the code uses.
