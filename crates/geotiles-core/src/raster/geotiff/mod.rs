@@ -38,6 +38,7 @@ pub struct GeoTiff<R: Read + Seek = BufReader<File>> {
 }
 
 impl GeoTiff {
+    /// Opens the GeoTIFF at `path` and checks that geotiles can take it as-is.
     pub fn open(path: &Path) -> Result<Self> {
         let _span = tracing::info_span!("open_geotiff", path = %path.display()).entered();
         Self::from_reader(BufReader::new(File::open(path)?))
@@ -45,6 +46,7 @@ impl GeoTiff {
 }
 
 impl<R: Read + Seek> GeoTiff<R> {
+    /// Reads a GeoTIFF from `reader` and checks that geotiles can take it as-is.
     pub fn from_reader(reader: R) -> Result<Self> {
         let mut decoder = Decoder::new(reader)?;
         let (width, height) = decoder.dimensions()?;

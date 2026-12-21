@@ -3,21 +3,27 @@ use thiserror::Error;
 /// A result with this crate's [`enum@Error`].
 pub type Result<T> = std::result::Result<T, Error>;
 
+/// Everything that can go wrong while reading, tiling, encoding or writing.
 #[derive(Debug, Error)]
 pub enum Error {
+    /// Decoding the GeoTIFF failed.
     #[cfg(feature = "geotiff")]
     #[error("TIFF error: {0}")]
     Tiff(#[from] tiff::TiffError),
 
+    /// Reading the input or writing a tile failed.
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
 
+    /// A resampling buffer didn't fit its pixels.
     #[error("image buffer error: {0}")]
     ImageBuffer(#[from] fast_image_resize::ImageBufferError),
 
+    /// Resampling a tile failed.
     #[error("resize error: {0}")]
     Resize(#[from] fast_image_resize::ResizeError),
 
+    /// A tile's source window fell outside its row block.
     #[error("crop box error: {0}")]
     CropBox(#[from] fast_image_resize::CropBoxError),
 
@@ -45,7 +51,12 @@ pub enum Error {
 
     /// The raster declares a CRS other than the tile grid's.
     #[error("raster is in EPSG:{raster} but the tile grid is {grid}; reproject the input first")]
-    CrsMismatch { raster: u32, grid: crate::geo::Crs },
+    CrsMismatch {
+        /// The raster's EPSG code.
+        raster: u32,
+        /// The tile grid's CRS.
+        grid: crate::geo::Crs,
+    },
 
     /// Tiler options out of range.
     #[error("invalid options: {0}")]

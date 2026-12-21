@@ -10,9 +10,13 @@ use crate::raster::RasterInfo;
 /// Source rectangle in fractional raster pixels (absolute, top-left origin).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SrcRect {
+    /// Left edge, in raster columns.
     pub x: f64,
+    /// Top edge, in raster rows.
     pub y: f64,
+    /// Width, in raster pixels.
     pub width: f64,
+    /// Height, in raster pixels.
     pub height: f64,
 }
 
@@ -20,13 +24,18 @@ pub struct SrcRect {
 /// than the canvas only for tiles on the raster's edge; the rest stays transparent.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DstRect {
+    /// Left edge on the canvas.
     pub x: u32,
+    /// Top edge on the canvas.
     pub y: u32,
+    /// Width on the canvas.
     pub width: u32,
+    /// Height on the canvas.
     pub height: u32,
 }
 
 impl DstRect {
+    /// The whole `tile_size × tile_size` canvas.
     pub fn full(tile_size: u32) -> Self {
         Self {
             x: 0,
@@ -36,6 +45,7 @@ impl DstRect {
         }
     }
 
+    /// Whether canvas pixel `(col, row)` lies inside the rectangle.
     pub fn contains(&self, col: u32, row: u32) -> bool {
         (self.x..self.x + self.width).contains(&col)
             && (self.y..self.y + self.height).contains(&row)
@@ -45,8 +55,11 @@ impl DstRect {
 /// One tile to render.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct TileJob {
+    /// The tile's address.
     pub tile: Tile,
+    /// Where its pixels come from in the raster.
     pub src: SrcRect,
+    /// Where they go on the tile's canvas.
     pub dst: DstRect,
 }
 
@@ -159,8 +172,11 @@ fn snap(lo: f64, hi: f64, size: u32) -> (u32, u32) {
 /// Tiles sharing one read of raster rows `[row_start, row_end)`.
 #[derive(Debug)]
 pub struct Batch {
+    /// First raster row of the read.
     pub row_start: usize,
+    /// Raster row after the last one of the read.
     pub row_end: usize,
+    /// The tiles rendered from these rows.
     pub jobs: Vec<TileJob>,
 }
 

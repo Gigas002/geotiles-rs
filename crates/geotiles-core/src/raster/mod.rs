@@ -15,16 +15,20 @@ use crate::geo::{Bounds, GeoTransform};
 /// Static description of a raster.
 #[derive(Debug, Clone, PartialEq)]
 pub struct RasterInfo {
+    /// Width in pixels.
     pub width: usize,
+    /// Height in pixels.
     pub height: usize,
     /// Samples per pixel: 1 = L, 2 = LA, 3 = RGB, 4 = RGBA.
     pub bands: usize,
+    /// Pixel corners to model coordinates.
     pub transform: GeoTransform,
     /// EPSG code of the raster's CRS when the source declares one.
     pub epsg: Option<u32>,
 }
 
 impl RasterInfo {
+    /// The raster's extent in model coordinates.
     pub fn bounds(&self) -> Bounds {
         self.transform.bounds(self.width, self.height)
     }
@@ -54,14 +58,18 @@ impl RasterInfo {
 pub struct RowBlock {
     /// `rows * width * bands` bytes, row-major, interleaved.
     pub data: Vec<u8>,
+    /// Pixels per row.
     pub width: usize,
+    /// Samples per pixel (1–4).
     pub bands: usize,
     /// First raster row held.
     pub row_start: usize,
+    /// Rows held.
     pub rows: usize,
 }
 
 impl RowBlock {
+    /// Raster row after the last one held.
     pub fn row_end(&self) -> usize {
         self.row_start + self.rows
     }
@@ -69,6 +77,7 @@ impl RowBlock {
 
 /// Anything that can hand out rows of a georeferenced 8-bit raster.
 pub trait RasterSource {
+    /// Size, bands, georeferencing and CRS of the raster.
     fn info(&self) -> &RasterInfo;
 
     /// Read rows `[row_start, row_start + rows)`, clamped to the raster height.

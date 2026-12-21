@@ -15,12 +15,16 @@ pub const MAX_ZOOM: u8 = 30;
 /// XYZ (slippy-map) tile address. `y = 0` is north; use [`flip_y`] for TMS ordering.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Tile {
+    /// Column, from the west edge.
     pub x: u32,
+    /// Row, from the north edge (XYZ).
     pub y: u32,
+    /// Zoom level.
     pub z: u8,
 }
 
 impl Tile {
+    /// The tile at column `x`, row `y` of zoom `z`.
     pub fn new(x: u32, y: u32, z: u8) -> Self {
         Self { x, y, z }
     }
