@@ -48,3 +48,18 @@ the library builds without it for callers with their own `RasterSource`.
 | `gpu`        | GPU resample backend (`wgpu`)                   | ❌      |
 
 ---
+
+## Development
+
+```sh
+scripts/gates.sh       # every check CI runs: fmt, typos, crate rules, deny, clippy and tests x3, docs
+scripts/gates.sh quick # fmt, clippy and tests at the default level only
+scripts/stress.sh 20   # every test binary 20 times in parallel
+```
+
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) describes the layout and the rules;
+[`crates/README.md`](crates/README.md) the crates and what each may depend on.
+
+## License
+
+AGPL-3.0-only, see [LICENSE.txt](LICENSE.txt).
