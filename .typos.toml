@@ -11,6 +11,8 @@ extend-exclude = [
 extend-ignore-identifiers-re = ["[Pp]aeth"]
 
 [default.extend-words]
+# A crate the template docs name.
+ratatui = "ratatui"
 # Paeth is a proper noun (PNG filter named after Alan W. Paeth).
 paeth = "paeth"
 # GDAL's `-ot` (output type) flag in README examples.
