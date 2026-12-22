@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-22
+
 ### Changed
 
 - **Breaking**: the library crate is `geotiles-core` (Rust path `geotiles_core`), renamed
