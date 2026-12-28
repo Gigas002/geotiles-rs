@@ -954,9 +954,9 @@ dependencies = [
 
 [[package]]
 name = "jxl-encoder"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0105918b96f62bf4e3f21e6b23bd1b5088b0a4d447257bd532f8cd68bdb44063"
+checksum = "d321ebb30c7804d692f7aba18c1bc83c72fdc62285225fb1bbd82c6641d05afe"
 dependencies = [
  "archmage",
  "butteraugli",
@@ -968,6 +968,7 @@ dependencies = [
  "jxl-encoder-simd",
  "lcms",
  "once_cell",
+ "rayon",
  "rgb",
  "thiserror",
  "whereat",
@@ -977,9 +978,9 @@ dependencies = [
 
 [[package]]
 name = "jxl-encoder-macros"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f74118d43b469d52d03f5b47f4af1b271a095102138a78f37850d6aa0d60e0b"
+checksum = "c2793e1b735b3a360c523d4307673f8ab053149c9ba3c8102ea04e0872085db0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -988,9 +989,9 @@ dependencies = [
 
 [[package]]
 name = "jxl-encoder-simd"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58c19ee37c72f329f6eefb461ecd795fe0ba5a9d6df106fa34a68343479c95b2"
+checksum = "3a73c2865db959cae837b391d82857cd7a15f8231b4167f27b1b3e53dbaf30d4"
 dependencies = [
  "archmage",
  "libm",
@@ -2017,22 +2018,23 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.21"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+checksum = "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
 dependencies = [
  "thiserror-impl",
 ]
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.21"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+checksum = "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+ "unicode-ident",
 ]
 
 [[package]]
